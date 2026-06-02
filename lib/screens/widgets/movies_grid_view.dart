@@ -15,7 +15,7 @@ class MoviesGridView extends StatelessWidget {
         crossAxisCount: 2,
         mainAxisSpacing: 16,
         crossAxisSpacing: 16,
-        childAspectRatio: 0.55,
+        childAspectRatio: 0.50,
       ),
       itemCount: movies.length,
       itemBuilder: (context, index) {
