@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:movies_app/common/gen/assets.gen.dart';
 
-class Fristonboardingscreen extends StatelessWidget {
-  const Fristonboardingscreen({super.key});
-  static const String routeName = "/Fristonboardingscreen";
+class Fifthonboardingscreen extends StatelessWidget {
+  const Fifthonboardingscreen({super.key});
+  static const String routeName = "/Fifthonboardingscreen";
 
   @override
   Widget build(BuildContext context) {

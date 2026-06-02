@@ -45,7 +45,7 @@ class _HomeViewState extends State<HomeView> {
           BottomNavigationBarItem(
             icon: Assets.icons.explore.svg(),
             activeIcon: Assets.icons.explore.svg(color: AppColor.btncolor),
-            label: "profile",
+            label: "browse",
           ),
           BottomNavigationBarItem(
             icon: Assets.icons.profiel.svg(),
@@ -55,9 +55,18 @@ class _HomeViewState extends State<HomeView> {
         ],
       ),
 
-      body: Padding(
-        padding: EdgeInsets.only(left: 20, right: 20, top: 24),
-        child: tabs[index],
+      body: SafeArea(
+        bottom: true,
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.only(
+            left: 20,
+            right: 20,
+            top: 24,
+            bottom: kBottomNavigationBarHeight,
+          ),
+          child: tabs[index],
+        ),
       ),
     );
   }

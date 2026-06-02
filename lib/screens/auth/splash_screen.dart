@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:movies_app/common/gen/assets.gen.dart';
+import 'package:movies_app/common/routes.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -12,6 +13,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   bool animate = false;
+  bool _hasNavigated = false;
   @override
   void initState() {
     // TODO: implement initState
@@ -45,7 +47,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
                 duration: Duration(seconds: 7),
                 curve: Curves.easeInSine,
-                onEnd: () {},
+                onEnd: _goToLogin,
                 child: Assets.images.routelogo.image(),
               ),
 
@@ -60,5 +62,11 @@ class _SplashScreenState extends State<SplashScreen> {
         ),
       ),
     );
+  }
+
+  void _goToLogin() {
+    if (!mounted || _hasNavigated) return;
+    _hasNavigated = true;
+    Navigator.pushReplacementNamed(context, AppRoutes.LoginScreen);
   }
 }

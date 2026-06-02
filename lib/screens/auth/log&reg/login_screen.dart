@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:movies_app/common/gen/assets.gen.dart';
+import 'package:movies_app/common/routes.dart';
 import 'package:movies_app/common/utils/validation_utils.dart';
-import 'package:movies_app/screens/auth/log&reg/register_screen.dart';
 import 'package:movies_app/widgets/custom_OutlinedButton.dart';
 import 'package:movies_app/widgets/custom_filled_button.dart';
 import 'package:movies_app/widgets/customtextfiled.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
-  static const String routeName = "/loginScreen";
+  static const String routeName = AppRoutes.LoginScreen;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -22,8 +22,15 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController password = TextEditingController();
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   bool isloading = false;
+  bool _hasNavigated = false;
 
   String? error;
+
+  void _goToHome() {
+    if (!mounted || _hasNavigated) return;
+    _hasNavigated = true;
+    Navigator.pushReplacementNamed(context, AppRoutes.HomeView);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -103,11 +110,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           isloading = false;
                         });
 
-                    
-                    
+                        _goToHome();
                       }
-                  
-                  
                     },
                   ),
                       Gap(25),
@@ -133,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       ..onTap = () =>
                                           Navigator.pushReplacementNamed(
                                             context,
-                                            RegisterScreen.routeName,
+                                            AppRoutes.RegisterScreen,
                                           ),
                                   ),
                                 ],

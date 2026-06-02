@@ -66,6 +66,11 @@ class _HomeTapState extends State<HomeTap> {
             ),
 
             ListView(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).padding.bottom +
+                    kBottomNavigationBarHeight +
+                    16,
+              ),
               children: [
                 Image.asset(Assets.images.availableNow.path),
 

@@ -1,10 +1,12 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
+import 'package:movies_app/common/gen/assets.gen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/fristonboardingscreen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/seconboardingscreen.dart';
+import 'package:movies_app/screens/auth/onboardingScreens/theirdonboardingscreen.dart';
 import 'package:movies_app/screens/views/home_view.dart';
-import 'package:movies_app/screens/views/tabs/home_tap.dart';
+import 'package:movies_app/widgets/custom_OutlinedButton.dart';
+import 'package:movies_app/widgets/custom_filled_button.dart';
 
 class Mainonbording extends StatefulWidget {
   const Mainonbording({super.key});
@@ -22,7 +24,7 @@ class _MainonbordingState extends State<Mainonbording> {
     List<Widget> Bordingviews = [
       Fristonboardingscreen(),
       Seconboardingscreen(),
-      theirdonboardingscreen(),
+      Theirdonboardingscreen(),
       Seconboardingscreen(),
       Fristonboardingscreen(),
       Seconboardingscreen(),
@@ -37,11 +39,11 @@ class _MainonbordingState extends State<Mainonbording> {
               padding: const EdgeInsets.only(right: 8.0),
               child: SizedBox(
                 width: 100,
-                child: Custom_OutlinedButton(
+                child: CustomOutlinedButton(
                   onPressed: () {
                     Navigator.pushReplacementNamed(
                       context,
-                      Homescreen.routeName,
+                      HomeView.routeName,
                     );
                   },
                   child: Text(
@@ -55,7 +57,7 @@ class _MainonbordingState extends State<Mainonbording> {
             ),
         ],
 
-        title: Center(child: Assets.images.evently.image(width: 150)),
+        title: Center(child: Assets.images.routelogo.image(width: 150)),
       ),
       body: Column(
         children: [
@@ -87,7 +89,7 @@ class _MainonbordingState extends State<Mainonbording> {
           //     } else {
           //       Navigator.pushReplacementNamed(
           //         context,
-          //         Homescreen.routeName,
+          //         HomeView.routeName,
           //       );
           //     }
           //   },
